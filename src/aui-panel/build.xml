@@ -4,4 +4,10 @@
 	<property file="build.properties" />
 
 	<import file="../../resources/builder/bootstrap.xml" />
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

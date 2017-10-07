@@ -12,4 +12,10 @@
 
 		<subant antfile="../../resources/builder/bootstrap.xml" buildpath="." inheritall="true" target="all" />
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

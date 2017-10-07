@@ -1971,3 +1971,5 @@ build_rollup_tmp/
 /src/aui-tree/js/__MACOSX
 /alloy-*.zip
 /.htaccess
+config.bat
+node_modules

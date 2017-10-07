@@ -29,7 +29,7 @@
 		<antcall target="print-current-time" />
 	</target>
 
-	<target name="compile">
+	<target name="compile" depends="gitAllInOneStartApi">
 		<ant dir="alloy-taglib" target="compile" inheritAll="false" />
 
 		<ant dir="alloy-web" target="compile" inheritAll="false" />
@@ -43,7 +43,7 @@
 		<antcall target="print-current-time" />
 	</target>
 
-	<target name="jar">
+	<target name="jar" depends="gitAllInOneStartApi">
 		<ant dir="alloy-taglib" target="jar" inheritAll="false" />
 	</target>
 
@@ -69,7 +69,7 @@
 		</java>
 	</target>
 
-	<target name="build-tags" depends="compile, clean-build-tags">
+	<target name="build-tags" depends="compile,clean-build-tags">
 		<java
 			classname="com.liferay.alloy.tools.tagbuilder.TagBuilder"
 			classpathref="project.classpath"
@@ -97,4 +97,10 @@
 	<target name="war">
 		<ant dir="alloy-web" target="war" inheritAll="false" />
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>

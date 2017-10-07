@@ -12,11 +12,11 @@
 
 	<import file="resources/builder/bootstrap.xml"/>
 
-	<target name="all" depends="build-aui, init-yui"/>
+	<target name="all" depends="build-aui,init-yui"/>
 
-	<target name="build-aui" depends="build-components, build-modules, build-skins, clean"/>
+	<target name="build-aui" depends="build-components,build-modules,build-skins,clean"/>
 
-	<target name="build-gallery" depends="build-gallery-templates, build-gallery-components, build-gallery-skins, build-gallery-modules, generate-skin-src, clean-module-src, clean-gallery-templates, export-gallery" />
+	<target name="build-gallery" depends="build-gallery-templates,build-gallery-components,build-gallery-skins,build-gallery-modules,generate-skin-src,clean-module-src,clean-gallery-templates,export-gallery" />
 
 	<target name="build-gallery-templates">
 		<echo>Backing up templates</echo>
@@ -493,4 +493,10 @@
 			<arg value="${project.dir}/resources/docs/config.json" />
 		</exec>
 	</target>
+
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
